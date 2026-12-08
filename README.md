@@ -46,9 +46,9 @@ Eliminar la interferencia electromagnética de 60 Hz en señales de audio median
 
 |Fase / Semana|Actividades Principales|Estado|
 |-|-|-|
-|**Semana 1**|Propuesta, alcance, implicaciones, creación de repositorio y recolección de señales\[cite: 2, 5].|En progreso|
-|**Semana 2**|Teoría, estado del arte, métodos y simulación inicial en Python\[cite: 2, 5].|Pendiente|
-|**Semana 3**|Pruebas con grabaciones reales, mediciones finales, redacción de resultados y video\[cite: 2, 5].|Pendiente|
+|**Semana 1**|Propuesta, alcance, implicaciones, creación de repositorio y recolección de señales\[cite: 2, 5].|Completado|
+|**Semana 2**|Teoría, estado del arte, métodos y simulación inicial en Python\[cite: 2, 5].|Completado|
+|**Semana 3**|Pruebas con grabaciones reales, mediciones finales, redacción de resultados y video\[cite: 2, 5].|Completado|
 
 
 
