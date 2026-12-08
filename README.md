@@ -50,5 +50,44 @@ Eliminar la interferencia electromagnética de 60 Hz en señales de audio median
 |**Semana 2**|Teoría, estado del arte, métodos y simulación inicial en Python\[cite: 2, 5].|Completado|
 |**Semana 3**|Pruebas con grabaciones reales, mediciones finales, redacción de resultados y video\[cite: 2, 5].|Completado|
 
+## Cómo reproducir los resultados (Fase Final)
+
+### En Google Colab (recomendado)
+1. Abra `Eliminador_de_zumbido_60_Hz.ipynb` en Colab.
+2. Suba `voz_limpia.wav` y `zumbido_real.wav` a la carpeta Colab Notebooks en su Google Drive personal, o ponga `SUBIR_ARCHIVOS = True` en la primera celda.
+3. Menú **Entorno de ejecución → Ejecutar todas**.
+4. La última celda descarga `resultados_fase3.zip` con todas las figuras, tablas y audios.
+
+### En una computadora
+```bash
+pip install numpy scipy matplotlib pandas ipywidgets jupyter
+jupyter notebook proyecto_fase3.ipynb
+```
+Para leer audios que no sean WAV (`.m4a`, `.mp3`, `.ogg`) hace falta tener `ffmpeg` instalado.
+
+## Parámetros principales (primera celda del notebook)
+
+| Parámetro | Valor | Significado |
+| --- | --- | --- |
+| `F0` | 60.0 Hz | Frecuencia de la red en El Salvador |
+| `Q` | 30 | Factor de calidad; ancho de banda a −3 dB = F0/Q = 2 Hz |
+| `FS_OBJETIVO` | 44100 Hz | fs de la propuesta; las grabaciones a otra fs se remuestrean |
+| `SNR_ENTRADA_DB` | 0 dB | Nivel del tono que se suma a la grabación A |
+| `T_TRANSITORIO` | 1.0 s | Tiempo que se descarta al inicio (el notch se asienta en 0.73 s) |
+| `ARMONICOS` | 3 | Notches de la cascada: 60, 120 y 180 Hz |
+
+## Las dos mediciones
+
+| Medición | Referencia | Archivo de resultados |
+| --- | --- | --- |
+| M1: magnitud del pico de 60 Hz en la FFT (ventana de Hann), en dB y en % de reducción | Teoría: −20·log10\|H(f)\| y objetivo 3 (≥ 95 %) | `tabla_m1_minimo.csv`, `tabla_m1_esperado.csv` |
+| M2: comparación del RMS (contaminada, filtrada y limpia) | Grabación limpia / Parseval con \|H\|² | `tabla_resultados.csv`, `tabla_m2_esperado.csv` |
+
+**Plan B (propuesta):** si en la grabación B el pico de 60 Hz no sobresale al menos 10 dB del ruido, el notebook le suma un tono sintético de 60 Hz y lo avisa. Si falta alguna grabación, usa una señal sintética de respaldo; esos resultados no son de señal real.
+
+## Cómo grabar las señales
+- **Grabación A:** 6–15 s de voz, con el celular desconectado y lejos de cargadores.
+- **Grabación B:** 6–15 s con zumbido real. La propuesta prevé la grabadora cerca de un transformador casero; también sirve la laptop conectada a su cargador con un micrófono de cable, o un parlante con el cable de entrada suelto.
+- Si la app lo permite, grabe en WAV y desactive la reducción de ruido, porque también quita el zumbido.
 
 
